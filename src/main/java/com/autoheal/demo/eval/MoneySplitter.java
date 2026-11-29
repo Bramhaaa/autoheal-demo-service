@@ -11,15 +11,10 @@ public class MoneySplitter {
     if (ways <= 0) {
       throw new IllegalArgumentException("ways must be positive");
     }
-    BigDecimal baseShare = totalAmount.divide(BigDecimal.valueOf(ways), 2, RoundingMode.DOWN);
-    BigDecimal distributed = baseShare.multiply(BigDecimal.valueOf(ways));
-    BigDecimal remainder = totalAmount.subtract(distributed);
-    int remainderCents = remainder.movePointRight(2).intValueExact();
-
+    BigDecimal share = totalAmount.divide(BigDecimal.valueOf(ways));
     List<BigDecimal> shares = new ArrayList<>(ways);
-    BigDecimal oneCent = new BigDecimal("0.01");
     for (int i = 0; i < ways; i++) {
-      shares.add(i < remainderCents ? baseShare.add(oneCent) : baseShare);
+      shares.add(share);
     }
     return shares;
   }
