@@ -13,7 +13,7 @@ public class RateWindowLimiter {
   }
 
   public boolean tryAcquire() {
-    if (currentCount >= maxRequests) {
+    if (currentCount > maxRequests) {
       return false;
     }
     currentCount++;
