@@ -7,6 +7,6 @@ import org.springframework.data.repository.query.Param;
 
 public interface CustomerOrderRepository extends JpaRepository<CustomerOrder, Long> {
 
-  @Query("SELECT o FROM CustomerOrder o WHERE o.orderStatus = :status")
+  @Query("SELECT o FROM CustomerOrder o WHERE o.status = :status")
   List<CustomerOrder> findByStatus(@Param("status") String status);
 }
