@@ -13,10 +13,6 @@ public class CsvRowCodec {
     if (raw == null) {
       return "";
     }
-    boolean needsQuotes = raw.contains(",") || raw.contains("\"") || raw.contains("\n");
-    if (!needsQuotes) {
-      return raw;
-    }
-    return "\"" + raw.replace("\"", "\"\"") + "\"";
+    return raw;
   }
 }
