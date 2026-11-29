@@ -10,9 +10,6 @@ public class CouponValidator {
     if (coupon == null || coupon.code() == null || coupon.code().isBlank()) {
       return false;
     }
-    if (coupon.discountPercent() <= 0 || coupon.discountPercent() > 100) {
-      return false;
-    }
-    return coupon.expiresAt() != null && now.isBefore(coupon.expiresAt());
+    return coupon.expiresAt() != null && !now.isAfter(coupon.expiresAt());
   }
 }
