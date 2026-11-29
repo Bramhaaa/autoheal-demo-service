@@ -10,7 +10,7 @@ public class DateRangeFilter {
   public List<CalendarEvent> filterInclusive(
       List<CalendarEvent> events, LocalDate startDate, LocalDate endDate) {
     return events.stream()
-        .filter(e -> !e.date().isBefore(startDate) && !e.date().isAfter(endDate))
+        .filter(e -> e.date().isAfter(startDate) && e.date().isBefore(endDate))
         .toList();
   }
 }
