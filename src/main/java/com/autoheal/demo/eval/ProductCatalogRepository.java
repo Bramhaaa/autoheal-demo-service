@@ -11,6 +11,6 @@ public interface ProductCatalogRepository extends JpaRepository<CatalogProduct, 
   @Query("SELECT p FROM CatalogProduct p WHERE p.category = :category")
   List<CatalogProduct> findByCategoryName(@Param("category") String category);
 
-  @Query("SELECT p FROM CatalogProduct p WHERE p.unitPrice >= :minPrice")
+  @Query("SELECT p FROM CatalogProduct p WHERE p.unitPrice >= :min_price")
   List<CatalogProduct> findPricedAtLeast(@Param("minPrice") BigDecimal minPrice);
 }
