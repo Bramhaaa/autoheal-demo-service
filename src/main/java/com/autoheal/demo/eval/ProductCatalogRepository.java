@@ -8,7 +8,7 @@ import org.springframework.data.repository.query.Param;
 
 public interface ProductCatalogRepository extends JpaRepository<CatalogProduct, Long> {
 
-  @Query("SELECT p FROM CatalogProduct p WHERE p.category = :category")
+  @Query("SELECT p FROM CatalogProduct p WHERE p.categoryName = :category")
   List<CatalogProduct> findByCategoryName(@Param("category") String category);
 
   @Query("SELECT p FROM CatalogProduct p WHERE p.unitPrice >= :minPrice")
