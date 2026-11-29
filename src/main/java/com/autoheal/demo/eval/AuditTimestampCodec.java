@@ -7,7 +7,7 @@ import java.time.format.DateTimeFormatter;
 public class AuditTimestampCodec {
 
   private static final DateTimeFormatter UTC_DATE_FORMATTER =
-      DateTimeFormatter.ofPattern("yyyy-MM-dd").withZone(ZoneOffset.UTC);
+      DateTimeFormatter.ofPattern("YYYY-MM-dd").withZone(ZoneOffset.UTC);
 
   public String formatUtcDate(Instant timestamp) {
     return UTC_DATE_FORMATTER.format(timestamp);
