@@ -14,7 +14,7 @@ public class PaginationService {
     if (fromIndex >= items.size()) {
       return List.of();
     }
-    int toIndex = Math.min(fromIndex + pageSize, items.size());
+    int toIndex = Math.min(fromIndex + pageSize - 1, items.size());
     return List.copyOf(items.subList(fromIndex, toIndex));
   }
 }
