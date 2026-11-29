@@ -11,8 +11,7 @@ public class HeaderLookupService {
     }
     for (Map.Entry<String, String> entry : headers.entrySet()) {
       if (entry.getKey() != null && entry.getKey().equalsIgnoreCase(targetName)) {
-        String value = entry.getValue();
-        return value == null ? Optional.empty() : Optional.of(value.trim());
+        return Optional.of(entry.getValue().trim());
       }
     }
     return Optional.empty();
