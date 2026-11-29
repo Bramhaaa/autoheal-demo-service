@@ -9,11 +9,11 @@ public class CustomerProfileFormatter {
       throw new IllegalArgumentException("profile must not be null");
     }
     StringBuilder sb = new StringBuilder(profile.firstName().trim());
-    if (profile.middleName() != null && !profile.middleName().isBlank()) {
+    if (!profile.middleName().isBlank()) {
       sb.append(' ').append(profile.middleName().trim());
     }
     sb.append(' ').append(profile.lastName().trim());
-    if (profile.city() != null && !profile.city().isBlank()) {
+    if (!profile.city().isBlank()) {
       sb.append(" - ").append(profile.city().trim());
     }
     return sb.toString();
